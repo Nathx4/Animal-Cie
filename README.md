@@ -23,11 +23,11 @@ Ce site web permet aux utilisateurs de mettre en adoption des animaux et d'adopt
 
 1. Clonez le dépôt :
     ```bash
-    git clone https://github.com/votre-utilisateur/animal-adoption-website.git
+    git clone https://github.com/Nathx4/Animal-Cie.git
     ```
 2. Accédez au répertoire du projet :
     ```bash
-    cd animal_cie
+    cd Animal-Cie
     ```
 3. Installez les dépendances Python :
     ```bash
@@ -69,4 +69,4 @@ Ce projet est sous licence MIT. Veuillez consulter le fichier `LICENSE` pour plu
 ## Auteurs
 - [Nathan](https://github.com/Nathx4)
 
-Merci d'utiliser notre site web d'adoption d'animaux ! Nous espérons que vous trouverez le compagnon parfait.
+Merci d'utiliser mon site web d'adoption d'animaux ! J'èspère que vous trouverez le compagnon parfait.
