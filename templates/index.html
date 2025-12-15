@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/slider.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.0-2/js/all.min.js"></script>
+    
+    
+
+    <title>Animaux</title>
+</head>
+
+<body>
+    <section id="home" class="home-container">
+        <header id="header" class="header">
+            <a href="{{ url_for('index') }}"><img src="/images/illustration/Animal&Cie.png" alt="Logo Animal&Cie" class="logo"></a>
+            <ul class="nav-links">
+                <li>
+                    <a href="{{ url_for('index') }}" data-text="Accueil">Accueil</a>
+                </li>
+                <li>
+                    <a href="{{ url_for('mise_adoption') }}" data-text="Mettre en Adoption">Mettre en Adoption</a>
+                </li>
+                <li>
+                    <a href="{{ url_for('liste_animaux') }}" data-text="Adopter">Adopter</a>
+                </li>
+            </ul>
+            <input type="search" id="search" value="">
+            <input type="button" id="button" class="search" onclick="ouvrirPage()" value="Chercher une espèce d'animal">
+            <script>
+            function ouvrirPage() {
+                var a = document.getElementById("search").value;
+                    console.log(a);
+                    window.location.replace("/liste_trier/" + a);
+            }
+
+            </script>
+            <div class="burger-container">
+                <div class="burger"></div>
+            </div>
+        </header>
+        <div class="landing">
+            <h1 class="big-title">Animal & Cie, Adopte nous ! On ne mord pas</h1>
+            <a href="#delivery" class="delivery-link">
+                <span class="scroll-text" data-text="Scroll">Scroll</span>
+                <i class="scroll-icon fas fa-angle-down"></i>
+            </a>
+        </div>
+    </section>
+    <section id="delivery" class="text-acceuil">
+       <p> Vous songez à adopter un animal? Nous savons qu’il peut être difficile de trouver l’animal de compagnie parfait, qui sera heureux selon votre mode de vie. C’est pourquoi Mon meilleur compagnon a été créé!
+            Les refuges et les SPCA débordent et ces compagnons ont besoin d’une famille aimante pour le reste de leur vie. Vous souhaitez adopter un chien? Est-ce que votre mode de vie vous permettra de rendre cet animal heureux? L’adoption d’un chat vous
+            intéresse? Est-ce qu’il sera bien avec vous? Nous avons plusieurs conseils pour vous sur notre blogue afin que ces animaux et vous soyez de réels âmes sœurs!
+            Plusieurs animaux sont en attente d’une famille depuis un bon moment. Certains d’entre eux ont la chance d’attendre dans une famille d’accueil, mais ce n’est pas le cas pour tous les chats, les chiens et les petits animaux.
+            Si vous avez déjà un compagnon à la maison et qu’il s’échappe, vous pouvez contacter les refuges afin de leur signaler leur fuite. Vous pouvez faire la même chose si vous avez trouvé un animal à l’extérieur. Cela lui permettra de retrouver sa famille plus rapidement!</p>
+       <img src="/images/illustration/Animal&Cie.png" alt="Logo Animal&Cie">
+       
+    </section>
+    
+  <section class="product"> 
+    <h2 class="product-category">Animaux disponible</h2>
+    <button class="pre-btn"><img src="/images/illustration/arrow.png" alt=""></button>
+    <button class="nxt-btn"><img src="/images/illustration/arrow.png" alt=""></button>
+    <div class="product-container">
+        {% for i in range(0, 5) %}
+        <div class="product-card">
+            <div class="product-image">
+                <img src="/images/photo-animaux/{{animal[i].nom}}.jpeg" class="product-thumb" alt="">
+                <a href="{{ url_for('page_animaux', animal_id=animal[i].id) }}"><button class="card-btn" method='POST'>Voir l'animal</button></a>
+            </div>
+            <div class="product-info">
+                <h2 class="product-brand">{{animal[i].nom}}</h2>
+                <p class="product-short-description">{{animal[i].description}}</p>
+            </div>
+        </div>
+        {% endfor %}
+       
+    </div>
+
+
+    
+<div class="swiper-button-next swiper-navBtn"></div>
+<div class="swiper-button-prev swiper-navBtn"></div>
+<div class="swiper-pagination"></div>
+</div>
+</section>
+
+<div style="height: 150px; display: block;"></div>
+<script src="/js/slider.js"></script>
+    <section class="bande">
+       <img src="/images/illustration/rottweiler.jpg" alt="">
+    </section>
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="footer-col">
+                    <h4>Liens Utiles</h4>
+                    <ul>
+                        <li><a href="{{ url_for('liste_animaux') }}">Trouver un animal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Information</h4>
+                    <ul>
+                        <li><a href="#">À propos</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Politique Confidentialité</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Nous contacter</h4>
+                    <ul>
+                        <li><a href="#">Propriétaire Guada</a></li>
+                        <li><a href="#">Disponibilité</a></li>
+                        <li><a href="#">Magasins</a></li>
+                        <li><a href="#">Bureaux</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Médias Sociaux</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+   </footer>
+
+   
+</body>
+
+</html>

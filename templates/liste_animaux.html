@@ -1,0 +1,108 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animaux</title>
+    <link rel="stylesheet" href="/css/liste_animaux.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.0-2/js/all.min.js"></script>
+    <script src="/js/script.js"></script>
+ </head>
+ <body>
+    
+   <div class="nav-head"></div>
+   
+   <section id="home" class="home-container">
+      <header id="header" class="header">
+         <a href="{{ url_for('index') }}"><img src="/images/illustration/Animal&Cie.png" alt="Animal&Cie" class="logo"></a>
+          <ul class="nav-links">
+              <li>
+                  <a href="{{ url_for('index') }}" data-text="Accueil">Accueil</a>
+              </li>
+              <li>
+                  <a href="{{ url_for('mise_adoption') }}" data-text="Mettre en Adoption">Mettre en Adoption</a>
+              </li>
+              <li>
+                  <a href="{{ url_for('liste_animaux') }}" data-text="Adopter">Adopter</a>
+              </li>
+          </ul>
+          <div class="burger-container">
+              <div class="burger"></div>
+          </div>
+      </header>
+    
+  </section>
+  <h1 class="section-title" style="background-color: #fff8f0;">Liste des animaux</h1>
+  
+  <div style="height: 30px; display: block; background-color: #fff8f0;"></div>
+  <section class="carte-animaux">
+    {% for animal in animals %}
+    <div class="card">
+    
+      <div class="image">
+         <img src="/images/photo-animaux/{{animal.nom}}.jpeg">
+      </div>
+      <div class="title">
+       <h1>
+        {{animal.nom}}</h1>
+      </div>
+      <div class="esp">
+      <p>{{animal.espece}}</p>
+      <a href="{{ url_for('page_animaux', animal_id=animal.id) }}"><button class="card-btn" method='POST'>Voir la fiche</button></a>
+     </div>
+      <div class="des">
+      <img src="/images/illustration/i-age.svg">  
+      <p>{{animal.age}} ans</p>
+     </div>
+      </div>
+    {% endfor %}
+    </div>
+</section>
+<div style="height: 100px; display: block; background-color: #fff8f0;"></div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="footer-col">
+                    <h4>Liens Utiles</h4>
+                    <ul>
+                        <li><a href="{{ url_for('liste_animaux') }}">Trouver un animal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Information</h4>
+                    <ul>
+                        <li><a href="#">À propos</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Politique Confidentialité</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Nous contacter</h4>
+                    <ul>
+                        <li><a href="#">Propriétaire Guada</a></li>
+                        <li><a href="#">Disponibilité</a></li>
+                        <li><a href="#">Magasins</a></li>
+                        <li><a href="#">Bureaux</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Médias Sociaux</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+   </footer>
+
+</body>
+</html>
+  
+   
